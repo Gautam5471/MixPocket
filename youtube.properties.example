@@ -1,0 +1,3 @@
+# Copy this file to youtube.properties (ignored by git) and add your YouTube Data API v3 key.
+# Enable "YouTube Data API v3" in Google Cloud Console: https://console.cloud.google.com/
+youtube.apiKey=YOUR_YOUTUBE_DATA_API_V3_KEY

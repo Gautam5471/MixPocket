@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MixPocket</string>
+    <string name="download_channel_name">Offline Downloads</string>
+    <string name="download_channel_description">Notifications for offline track downloads</string>
+    <string name="playback_channel_name">Music Playback</string>
+</resources>

@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 50
+        && request.resource.data.createdAt is int;
+      allow delete: if false;
+
+      match /playlists/{playlistId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.syncId is string
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.createdAt is int;
+
+        match /tracks/{trackId} {
+          allow read, delete: if isOwner(uid);
+          allow create, update: if isOwner(uid)
+            && request.resource.data.trackId is string
+            && request.resource.data.position is int
+            && request.resource.data.position >= 0
+            && request.resource.data.title is string;
+        }
+      }
+
+      match /listening_events/{eventId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.syncId is string
+          && request.resource.data.trackId is string
+          && request.resource.data.genre is string
+          && request.resource.data.playedAt is int;
+      }
+
+      match /preferences/{prefId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.updatedAt is int;
+      }
+    }
+  }
+}

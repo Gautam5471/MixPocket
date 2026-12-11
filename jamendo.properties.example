@@ -1,0 +1,3 @@
+# Copy this file to jamendo.properties (ignored by git) and add your Jamendo API client ID.
+# You can register an app and obtain a client ID at https://developer.jamendo.com/
+jamendo.clientId=YOUR_JAMENDO_CLIENT_ID
