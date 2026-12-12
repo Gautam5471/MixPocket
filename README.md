@@ -112,3 +112,45 @@ All 10 built-in demo tracks are openly licensed for streaming and offline downlo
   - Verified Firebase initialization, Email/Password authentication, profile/sync status, and owner-only Firestore security rules rejecting cross-account reads (`HTTP 403 PERMISSION_DENIED`).
   - Verified YouTube live debounced typing search, Android Sharesheet link sharing, Previous/Next controls, full-screen enter/exit (`onShowCustomView` / `onHideCustomView` + Back), and natural `ENDED` auto-next advancing to a different individual song with video and audio.
   - **Not automated via `adb`**: Interactive selection of a local MP3/M4A file inside the system file picker (format validation is covered by `LocalAudioImporterTest`) and natural `ENDED` auto-next *while full-screen remains active*.
+
+---
+
+## Web App (`web/`)
+
+MixPocket also includes a zero-bundler vanilla HTML/CSS/ES-Module web app in `web/` that shares the same visual design, demo catalog, recommendation engine, YouTube Music/Up Next filtering, Jamendo streaming & offline downloads, and Firebase account/Firestore schema (`users/{uid}`) as the Android app.
+
+### Local Start Command
+
+```bash
+python3 -m http.server 4173 --directory web
+```
+
+Then open: `http://localhost:4173`
+
+### Web Configuration (`web/config.js`)
+
+Copy `web/config.example.js` to `web/config.js` (gitignored):
+
+1. **Jamendo (`jamendoClientId`)**: Use your Jamendo API `client_id`. Eligible tracks (`audiodownload_allowed = true`) download directly into IndexedDB.
+2. **YouTube Data API v3 (`youtubeApiKey`)**: Create a **separate browser-restricted API key** in Google Cloud Console:
+   - API restriction: **YouTube Data API v3**
+   - Application restriction: **Websites** (`http://localhost:4173/*` and any hosted origin)
+   - *Do not reuse Android's package/SHA-1-restricted key.*
+3. **Firebase Web App (`firebase`)**: In Firebase Console for project `add-app-60ba8`, register a **Web App** and copy `apiKey`, `authDomain`, `projectId`, and `appId` into `web/config.js`. Enable **Email/Password** in Authentication and keep the owner-only `firestore.rules`.
+
+Guest mode, the 10-track demo catalog, local playlists, and local MP3/M4A import work with zero configuration.
+
+### Browser Limitations
+
+- **Autoplay**: Browsers may block unmuted autoplay on YouTube or audio transitions without a recent user gesture; MixPocket shows a **Tap to Play** overlay when blocked.
+- **Background Audio**: Web `HTMLAudioElement` supports Media Session controls, but mobile browsers may suspend background tabs more aggressively than Android's `MediaSessionService`.
+- **Offline Storage & Sync**: IndexedDB downloads and imported MP3/M4A files stay on the device/browser where they were saved. Playlists, listening history, and preferences sync across Android and web when signed into the same Firebase account.
+- **YouTube Filtering**: Metadata-based Shorts/compilation filtering cannot guarantee every Short is excluded because YouTube Data API v3 does not expose a dedicated Shorts flag.
+
+### Short Viva Demo Sequence (Web)
+
+1. Open `http://localhost:4173` in guest mode and play a Demo catalog track from **Home**; open **Now Playing** and scrub the seek bar.
+2. Open **Library**, create a playlist, add tracks, reorder them with ↑/↓, and reload the page to confirm IndexedDB persistence.
+3. Open **Search → Jamendo**, search for an eligible track, download it, toggle DevTools Offline, reload, and play/seek from **Downloads**.
+4. Import a local `.mp3` or `.m4a` in **Library → Import audio** and play it offline.
+5. (When configured) Search **YouTube** (`Preet Re` without pressing Enter), test **Up next**, **Autoplay similar songs**, **Previous/Next**, **Share**, and full-screen; sign in on **Account** to verify cross-platform Firestore playlist sync.

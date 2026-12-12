@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0D1114" />
+  <title>MixPocket</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-row">
+        <img src="./assets/icon.svg" alt="" class="brand-icon" />
+        <div>
+          <div class="brand-title">MixPocket</div>
+          <div class="brand-subtitle">Open-licensed &amp; offline</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="desktop-nav" aria-label="Main sections"></nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm" id="sidebar-account-btn" type="button"></button>
+        <button class="btn btn-ghost btn-sm" id="sidebar-credits-btn" type="button">Credits &amp; Licenses</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="./assets/icon.svg" alt="" class="brand-icon-sm" />
+          <span class="mobile-title">MixPocket</span>
+        </div>
+        <div class="mobile-header-actions">
+          <span id="offline-pill" class="pill pill-warn hidden">Offline</span>
+          <button class="icon-btn" id="header-account-btn" type="button" aria-label="Account"></button>
+          <button class="icon-btn" id="header-credits-btn" type="button" aria-label="Track credits and licenses">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-view" class="main-view" tabindex="-1"></main>
+
+      <div id="mini-player" class="mini-player hidden" role="region" aria-label="Mini player"></div>
+
+      <nav class="bottom-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
+    </div>
+  </div>
+
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

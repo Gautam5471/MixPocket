@@ -1,0 +1,16 @@
+{
+  "name": "MixPocket",
+  "short_name": "MixPocket",
+  "description": "Music streaming, offline downloads, local audio, and YouTube Music player",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0D1114",
+  "theme_color": "#0D1114",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

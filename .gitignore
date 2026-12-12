@@ -29,6 +29,10 @@ serviceAccount*.json
 # Keep placeholder examples trackable
 !jamendo.properties.example
 !youtube.properties.example
+!web/config.example.js
+
+# Web app local credentials
+web/config.js
 
 # Gradle & Android build outputs
 .gradle/
